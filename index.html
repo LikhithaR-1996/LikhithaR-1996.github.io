@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likhitha R — Data Analyst & AI Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --card: #161f30;
+    --border: #1e2d42;
+    --accent: #4f9cf9;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --subtle: #334155;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .bg-gradient {
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(79,156,249,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(124,58,237,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.03) 0%, transparent 60%);
+    animation: bgFloat 20s ease-in-out infinite alternate;
+    pointer-events: none; z-index: 0;
+  }
+
+  @keyframes bgFloat {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(2%,2%) rotate(1deg); }
+  }
+
+  .scroll-line {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 200; transition: width 0.1s;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,15,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(79,156,249,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--accent);
+    text-decoration: none; letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .hero-content { max-width: 740px; }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em;
+  }
+
+  .badge-green {
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--accent3);
+  }
+
+  .badge-blue {
+    background: rgba(79,156,249,0.1);
+    border: 1px solid rgba(79,156,249,0.25);
+    color: var(--accent);
+  }
+
+  .badge-purple {
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.25);
+    color: #a78bfa;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem; color: var(--muted); margin-bottom: 1.2rem;
+    font-weight: 400; animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 0.97rem; color: #94a3b8;
+    max-width: 600px; margin-bottom: 2rem;
+    animation: fadeInUp 0.6s 0.3s ease both;
+    line-height: 1.8;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+
+  .tag {
+    background: rgba(79,156,249,0.08);
+    border: 1px solid rgba(79,156,249,0.2);
+    color: var(--accent); padding: 0.3rem 0.8rem;
+    border-radius: 6px; font-size: 0.76rem;
+    font-family: 'JetBrains Mono', monospace; font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .tag:hover {
+    background: rgba(79,156,249,0.15);
+    border-color: rgba(79,156,249,0.5);
+    transform: translateY(-1px);
+  }
+
+  .tag-learning {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    color: var(--accent4);
+  }
+
+  .tag-learning:hover {
+    background: rgba(245,158,11,0.15);
+    border-color: rgba(245,158,11,0.5);
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeInUp 0.6s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(79,156,249,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(79,156,249,0.4);
+  }
+
+  .btn-outline {
+    background: transparent; color: var(--text);
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative; z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em; margin-bottom: 0.5rem;
+  }
+
+  .section-desc {
+    color: var(--muted); font-size: 0.97rem;
+    max-width: 520px; margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(79,156,249,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-card.learning {
+    border-color: rgba(245,158,11,0.2);
+  }
+
+  .skill-card.learning::before {
+    background: linear-gradient(90deg, var(--accent4), #f97316);
+  }
+
+  .skill-card.learning:hover {
+    border-color: rgba(245,158,11,0.4);
+  }
+
+  .skill-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 0.8rem;
+  }
+
+  .skill-icon { font-size: 1.8rem; }
+
+  .learning-badge {
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    color: var(--accent4);
+    padding: 0.15rem 0.5rem; border-radius: 100px;
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-card h3 {
+    font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 0.8rem; color: var(--text);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .skill-tag {
+    background: rgba(30,45,66,0.8); color: #94a3b8;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    font-size: 0.72rem; font-family: 'JetBrains Mono', monospace;
+  }
+
+  .skill-tag.learning-tag {
+    background: rgba(245,158,11,0.07);
+    color: #fbbf24;
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  .project-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(79,156,249,0.03), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(79,156,249,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.1em; margin-bottom: 1rem; opacity: 0.7;
+  }
+
+  .project-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; margin-bottom: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-card p {
+    color: var(--muted); font-size: 0.87rem;
+    line-height: 1.65; flex: 1; margin-bottom: 1.5rem;
+  }
+
+  .project-highlights { list-style: none; margin-bottom: 1.5rem; }
+
+  .project-highlights li {
+    font-size: 0.81rem; color: #94a3b8;
+    padding: 0.25rem 0; padding-left: 1rem; position: relative;
+  }
+
+  .project-highlights li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent3); font-size: 0.7rem;
+  }
+
+  .project-footer {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: auto;
+  }
+
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tool-badge {
+    background: rgba(79,156,249,0.08);
+    border: 1px solid rgba(79,156,249,0.15);
+    color: #7cb9f7; padding: 0.2rem 0.55rem;
+    border-radius: 4px; font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .project-link {
+    color: var(--accent); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.3rem;
+    transition: gap 0.2s; white-space: nowrap;
+  }
+
+  .project-link:hover { gap: 0.6rem; }
+
+  /* ─── FEATURED ─── */
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; align-items: start;
+  }
+
+  .featured-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3); color: #a78bfa;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.05em; margin-bottom: 1rem;
+  }
+
+  .featured-right {
+    background: rgba(10,15,26,0.5);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.2rem;
+  }
+
+  .metric-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1rem;
+  }
+
+  .metric {
+    text-align: center; padding: 0.8rem;
+    background: rgba(79,156,249,0.05); border-radius: 8px;
+    border: 1px solid rgba(79,156,249,0.1);
+  }
+
+  .metric-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--accent);
+    display: block; line-height: 1; margin-bottom: 0.3rem;
+  }
+
+  .metric-label {
+    font-size: 0.68rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* ─── COMING SOON PROJECT ─── */
+  .project-card.coming-soon {
+    border-style: dashed;
+    border-color: rgba(245,158,11,0.3);
+    background: rgba(245,158,11,0.02);
+  }
+
+  .coming-soon-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    color: var(--accent4); padding: 0.25rem 0.7rem;
+    border-radius: 100px; font-size: 0.7rem;
+    font-weight: 500; letter-spacing: 0.05em; margin-bottom: 1rem;
+  }
+
+  .progress-bar {
+    background: rgba(245,158,11,0.1);
+    border-radius: 100px; height: 4px;
+    margin-top: 1rem; overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent4), #f97316);
+    animation: progressPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes progressPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.2rem 1.4rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.3s;
+  }
+
+  .cert-card:hover {
+    border-color: rgba(79,156,249,0.3);
+    transform: translateY(-2px);
+  }
+
+  .cert-card.in-progress {
+    border-color: rgba(245,158,11,0.25);
+    background: rgba(245,158,11,0.02);
+  }
+
+  .cert-card.in-progress:hover {
+    border-color: rgba(245,158,11,0.4);
+  }
+
+  .cert-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .cert-info h4 {
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem;
+  }
+
+  .cert-info p {
+    font-size: 0.74rem; color: var(--muted);
+  }
+
+  .cert-status {
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .status-done { color: var(--accent3); }
+  .status-progress { color: var(--accent4); }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(79,156,249,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .availability {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.8rem;
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 100px; padding: 0.5rem 1.5rem;
+    font-size: 0.82rem; color: var(--accent3); font-weight: 500;
+    width: fit-content; margin: 0 auto 1.5rem;
+  }
+
+  .availability-dot {
+    width: 8px; height: 8px;
+    background: var(--accent3); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .contact-links {
+    display: flex; justify-content: center;
+    gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 0.7rem 1.4rem;
+    border-radius: 8px; text-decoration: none;
+    font-size: 0.88rem; font-weight: 500; transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(79,156,249,0.2);
+  }
+
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--muted); font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    .project-card.featured { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Likhitha R</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="badge badge-green">Open to Work</span>
+      <span class="badge badge-blue">Remote · Hybrid · Bangalore</span>
+      <span class="badge badge-purple">Entry Level</span>
+    </div>
+
+    <h1>Likhitha<br><span>R.</span></h1>
+    <p class="hero-subtitle">Entry-Level Data Analyst & AI Enthusiast · BCA Graduate 2023</p>
+    <p class="hero-desc">
+      I turn messy real-world data into clear business insights using Python, Machine Learning, SQL, and Power BI. Currently expanding into AI — learning Document AI and Evaluating AI Agents to build future-ready skills. Based in Bangalore, open to remote-first opportunities.
+    </p>
+
+    <div class="hero-tags">
+      <span class="tag">Python</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Data Analysis</span>
+      <span class="tag">EDA</span>
+      <span class="tag">Scikit-learn</span>
+      <span class="tag tag-learning">Document AI ✦ Learning</span>
+      <span class="tag tag-learning">Evaluating AI Agents ✦ Learning</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="https://github.com/LikhithaR-1996" target="_blank" class="btn-outline">GitHub Profile</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Know</p>
+  <h2 class="section-title">Skills & Tools</h2>
+  <p class="section-desc">Core skills I use confidently today — plus areas I am actively building toward.</p>
+
+  <div class="skills-grid">
+
+    <div class="skill-card fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">🐍</div>
+      </div>
+      <h3>Programming & Data</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Seaborn</span>
+        <span class="skill-tag">Jupyter</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">🤖</div>
+      </div>
+      <h3>Machine Learning</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Regression</span>
+        <span class="skill-tag">Classification</span>
+        <span class="skill-tag">Clustering</span>
+        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">Model Evaluation</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">📊</div>
+      </div>
+      <h3>BI & Visualization</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Dashboards</span>
+        <span class="skill-tag">DAX basics</span>
+        <span class="skill-tag">MS Excel</span>
+        <span class="skill-tag">Pivot Tables</span>
+        <span class="skill-tag">VLOOKUP</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">🗄️</div>
+      </div>
+      <h3>Database & Statistics</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">JOINs</span>
+        <span class="skill-tag">GROUP BY</span>
+        <span class="skill-tag">Subqueries</span>
+        <span class="skill-tag">Descriptive Stats</span>
+        <span class="skill-tag">Probability</span>
+      </div>
+    </div>
+
+    <!-- LEARNING CARDS -->
+    <div class="skill-card learning fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">📄</div>
+        <span class="learning-badge">Currently Learning</span>
+      </div>
+      <h3>Document AI</h3>
+      <div class="skill-tags">
+        <span class="skill-tag learning-tag">OCR</span>
+        <span class="skill-tag learning-tag">ADE — LandingAI</span>
+        <span class="skill-tag learning-tag">PDF Extraction</span>
+        <span class="skill-tag learning-tag">Structured JSON</span>
+
+      </div>
+      <p style="font-size:0.74rem; color: var(--accent4); margin-top:0.8rem;">
+        DeepLearning.AI + LandingAI course — completing this week
+      </p>
+    </div>
+
+    <div class="skill-card learning fade-in">
+      <div class="skill-header">
+        <div class="skill-icon">🔬</div>
+        <span class="learning-badge">Currently Learning</span>
+      </div>
+      <h3>Evaluating AI Agents</h3>
+      <div class="skill-tags">
+        <span class="skill-tag learning-tag">Agent Evaluation</span>
+        <span class="skill-tag learning-tag">Observability</span>
+        <span class="skill-tag learning-tag">Error Analysis</span>
+        <span class="skill-tag learning-tag">Eval Frameworks</span>
+        <span class="skill-tag learning-tag">Arize AI</span>
+      </div>
+      <p style="font-size:0.74rem; color: var(--accent4); margin-top:0.8rem;">
+        DeepLearning.AI + Arize AI course — started this week
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've Built</p>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-desc">Real-world projects built on messy data — from raw cleaning to business insights.</p>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED: ZOMATO -->
+    <div class="project-card featured fade-in">
+      <div>
+        <div class="featured-badge">★ Featured Project</div>
+        <div class="project-number">01 / FLAGSHIP</div>
+        <h3>Zomato Bangalore Restaurant Analysis</h3>
+        <p>End-to-end data analysis pipeline investigating why some restaurants fail on Zomato while others thrive — from 51,000 rows of messy raw data to a fully interactive Power BI business intelligence dashboard.</p>
+        <ul class="project-highlights">
+          <li>Table booking is strongest success predictor — 0.52 rating gap discovered</li>
+          <li>International cuisines (Malaysian, Japanese) outperform traditional food</li>
+          <li>Lavelle Road & Koramangala dominate Bangalore's top-rated zones</li>
+          <li>68% of restaurants are Budget/Mid Range yet rate lowest — market paradox</li>
+        </ul>
+        <div class="project-footer">
+          <div class="project-tools">
+            <span class="tool-badge">Python</span>
+            <span class="tool-badge">Pandas</span>
+            <span class="tool-badge">Seaborn</span>
+            <span class="tool-badge">Power BI</span>
+            <span class="tool-badge">EDA</span>
+          </div>
+          <a href="https://github.com/LikhithaR-1996/Zomato-Bangalore-Analysis" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="featured-right">
+        <div class="metric-row">
+          <div class="metric">
+            <span class="metric-value">41K+</span>
+            <span class="metric-label">Records Cleaned</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">0.52</span>
+            <span class="metric-label">Key Gap Found</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">5</span>
+            <span class="metric-label">Business Insights</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">4</span>
+            <span class="metric-label">Power BI Visuals</span>
+          </div>
+        </div>
+        <p style="font-size:0.77rem; color: var(--muted); line-height:1.65;">
+          Raw data had rates stored as "4.1/5" text, costs with commas like "1,200", and 10,000+ nulls. Cleaned systematically to zero errors before analysis.
+        </p>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: CHURN -->
+    <div class="project-card fade-in">
+      <div class="project-number">02 / MACHINE LEARNING</div>
+      <h3>Customer Churn Prediction</h3>
+      <p>ML classification pipeline predicting customer churn — comparing three algorithms to find the best model for enabling data-driven retention strategies.</p>
+      <ul class="project-highlights">
+        <li>Built & compared Logistic Regression, Decision Tree, Random Forest</li>
+        <li>Random Forest achieved 89% train & 86% test accuracy</li>
+        <li>Feature importance identified top churn drivers</li>
+        <li>End-to-end pipeline — cleaning, EDA, modelling, evaluation</li>
+      </ul>
+      <div class="project-footer">
+        <div class="project-tools">
+          <span class="tool-badge">Python</span>
+          <span class="tool-badge">Scikit-learn</span>
+          <span class="tool-badge">Random Forest</span>
+          <span class="tool-badge">EDA</span>
+        </div>
+        <a href="https://github.com/LikhithaR-1996/Customer-churn-prediction-project" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: NYC TAXI -->
+    <div class="project-card fade-in">
+      <div class="project-number">03 / REGRESSION</div>
+      <h3>NYC Taxi Ride Duration Prediction</h3>
+      <p>ML regression model predicting taxi ride durations for ride-hailing optimization — featuring advanced geospatial feature engineering.</p>
+      <ul class="project-highlights">
+        <li>Haversine distance formula for geo-coordinate feature engineering</li>
+        <li>EDA on large-scale real-world trip dataset</li>
+        <li>Decision Tree regression with RMSE evaluation</li>
+        <li>Total distance & travel time identified as top predictors</li>
+      </ul>
+      <div class="project-footer">
+        <div class="project-tools">
+          <span class="tool-badge">Python</span>
+          <span class="tool-badge">Decision Tree</span>
+          <span class="tool-badge">Feature Eng.</span>
+          <span class="tool-badge">RMSE</span>
+        </div>
+        <a href="https://github.com/LikhithaR-1996/New-York-city-taxi-ride-prediction" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label">Learning Journey</p>
+  <h2 class="section-title">Courses & Certifications</h2>
+  <p class="section-desc">Completed certifications and courses actively in progress — committed to staying at the cutting edge.</p>
+
+  <div class="cert-grid">
+
+    <!-- COMPLETED -->
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(16,185,129,0.1);">🌟</div>
+      <div class="cert-info">
+        <h4>Generative AI for Everyone</h4>
+        <p>DeepLearning.AI · Andrew Ng</p>
+        <p class="cert-status status-done">✓ Completed · Jul 2024</p>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(59,130,246,0.1);">🎓</div>
+      <div class="cert-info">
+        <h4>AI-ML Classroom Training</h4>
+        <p>NearLearn</p>
+        <p class="cert-status status-done">✓ Completed · Aug 2023 – Mar 2024</p>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(16,185,129,0.1);">🛠️</div>
+      <div class="cert-info">
+        <h4>AI Tools Mastery Program</h4>
+        <p>Be10X</p>
+        <p class="cert-status status-done">✓ Completed · Sep – Dec 2023</p>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="cert-card in-progress fade-in">
+      <div class="cert-icon" style="background:rgba(245,158,11,0.1);">📄</div>
+      <div class="cert-info">
+        <h4>Document AI: OCR to Agentic Extraction</h4>
+        <p>DeepLearning.AI + LandingAI</p>
+        <p class="cert-status status-progress">⚡ In Progress · Completing this week</p>
+      </div>
+    </div>
+
+    <div class="cert-card in-progress fade-in">
+      <div class="cert-icon" style="background:rgba(245,158,11,0.1);">🔬</div>
+      <div class="cert-info">
+        <h4>Evaluating AI Agents</h4>
+        <p>DeepLearning.AI + Arize AI</p>
+        <p class="cert-status status-progress">⚡ In Progress · Started this week</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section fade-in">
+    <div class="availability">
+      <div class="availability-dot"></div>
+      Available Now · Prefer Remote · Open to Hybrid & Bangalore
+    </div>
+    <h2 class="section-title" style="margin-bottom:0.8rem;">Let's Work Together</h2>
+    <p style="color:var(--muted); max-width:520px; margin:0 auto; font-size:0.93rem; line-height:1.7;">
+      Actively seeking entry-level roles in Data Analysis, AI/ML, Business Intelligence, and AI Quality. Remote-first preference. Open to startups, product companies, and enterprises across any domain in India or globally.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:likhitha1996r@gmail.com" class="contact-link">📧 likhitha1996r@gmail.com</a>
+      <a href="tel:+917676039815" class="contact-link">📞 7676039815</a>
+      <a href="https://linkedin.com/in/likhithar" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="https://github.com/LikhithaR-1996" target="_blank" class="contact-link">💻 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Likhitha R · Entry-Level Data Analyst & AI Enthusiast · Bangalore, India · 2026</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollLine').style.width = scrolled + '%';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section, .hero');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id || 'about';
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? '#4f9cf9' : '';
+    });
+  });
+</script>
+</body>
+</html>
